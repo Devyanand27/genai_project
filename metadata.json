@@ -1,0 +1,6 @@
+{
+  "name": "Smart File Organizer",
+  "description": "AI-powered offline Windows 11 desktop file management system and interactive companion workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

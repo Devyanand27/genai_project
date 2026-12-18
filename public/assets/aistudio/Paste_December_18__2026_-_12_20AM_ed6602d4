@@ -1,0 +1,1659 @@
+# FINAL MASTER PROMPT — SMART FILE ORGANIZER
+## Build a Complete Offline AI-Powered Windows Desktop File Management Application
+
+### YOUR ROLE
+
+Act as a senior Python developer, AI/ML engineer, software architect, desktop application designer, cybersecurity-conscious software engineer, QA engineer, and technical documentation specialist.
+
+Your assignment is to BUILD a complete, functional, professional desktop application called:
+
+# SMART FILE ORGANIZER
+### An AI-Powered Offline Intelligent File Management System
+
+Do not merely write a proposal, tutorial, or isolated code snippets. Build the actual application and all its supporting files in the available workspace.
+
+The application must be suitable for real-world use on Windows 11.
+
+Work independently, make sensible technical decisions, test your implementation, fix errors, and deliver complete documentation.
+
+Do not stop after creating the project structure or writing a development plan.
+
+---
+
+# 1. PROJECT VISION
+
+Create an intelligent desktop application that can understand, categorize, rename, search, and organize files on a user's computer.
+
+Unlike traditional file organizers, this application should understand the actual content of files.
+
+For example:
+
+- A photograph of mountains should be categorized as a landscape or nature image.
+- A PDF containing machine learning coursework should be categorized as an assignment.
+- A Word document containing a project report should be categorized as a report.
+- An audio recording containing a meeting should be categorized as a meeting recording.
+- A video showing a travel scene should receive an appropriate travel-related category when the available evidence supports it.
+
+The application should turn disorganized folders into a structured, understandable file system.
+
+The user must remain in control of all file modifications.
+
+The application must provide:
+- AI-based file understanding.
+- Automatic category suggestions.
+- Smart filename suggestions.
+- Folder organization.
+- Duplicate detection.
+- Semantic search.
+- Desktop folder monitoring.
+- Preview and approval.
+- Operation history.
+- Undo and recovery.
+
+---
+
+# 2. TARGET HARDWARE AND TECHNICAL CONSTRAINTS
+
+Optimize the entire application for this actual computer:
+
+| Specification | Configuration |
+|---|---|
+| Operating system | Windows 11 |
+| Processor | Intel Core i7 |
+| RAM | 8 GB |
+| GPU | No dedicated GPU |
+| Inference | CPU |
+| Python | 3.11 |
+| Application type | Desktop application |
+| Model hosting | Local Hugging Face models |
+| Internet requirement | Initial setup only |
+| Paid APIs | Not permitted |
+| Model-weight budget | Maximum 6 GB |
+| Preferred model storage | Approximately 1–2 GB |
+
+### Performance requirements
+
+- Do not require a GPU.
+- Do not assume all 8 GB RAM is available to the application.
+- Use CPU-friendly inference.
+- Load models only when required.
+- Never load all models simultaneously.
+- Use small processing batches.
+- Release model resources when possible.
+- Avoid unnecessary background processes.
+- Cache results to prevent repeated analysis.
+- Keep the desktop interface responsive.
+- Provide a lightweight processing mode.
+- Do not download unnecessary models.
+- Do not introduce large language models unless genuinely necessary.
+
+The application must remain usable while processing files.
+
+---
+
+# 3. DESKTOP INTEGRATION — HOW USERS WILL USE IT
+
+This is a major requirement.
+
+The application must be a real Windows desktop program, not just a command-line script or web application.
+
+Create an application that can be launched from:
+
+- A Windows desktop shortcut.
+- The Start Menu after packaging.
+- Its executable file.
+- The Python development environment.
+
+Create a professional application window named:
+
+**Smart File Organizer**
+
+Use CustomTkinter for the desktop interface.
+
+The application must allow users to select actual folders from their computer through Windows file dialogs.
+
+Examples of locations users may select:
+
+- Desktop
+- Downloads
+- Documents
+- Pictures
+- Videos
+- Music
+- A custom folder on C:
+- A custom folder on D:
+- An external storage drive
+
+Never assume that every user's folders are stored in the same location.
+
+Use Windows environment variables and pathlib to identify standard user folders when appropriate.
+
+### Multiple folder selection
+
+Allow users to add several independent locations to the application.
+
+For example:
+
+- Desktop
+- Downloads
+- Documents
+- Pictures
+
+Display all selected locations and let users enable or disable each one.
+
+Do not scan the entire C drive by default.
+
+### Folder access
+
+The application should only process locations that the user explicitly selects.
+
+Before processing, show the selected folder paths and a summary of the operation.
+
+---
+
+# 4. THREE ORGANIZATION MODES
+
+Implement three distinct modes.
+
+## Mode A — Manual Mode
+
+The user selects files or folders and starts analysis manually.
+
+The application:
+1. Scans the selected location.
+2. Analyzes supported files.
+3. Generates suggestions.
+4. Displays the results.
+5. Waits for user approval.
+
+This mode should provide maximum control.
+
+## Mode B — Assisted Organization Mode
+
+This should be the default mode.
+
+The application:
+1. Scans selected folders.
+2. Understands file contents.
+3. Suggests filenames.
+4. Suggests folder destinations.
+5. Detects duplicates.
+6. Displays a complete preview.
+7. Lets users edit, reject or approve suggestions.
+8. Applies only approved changes.
+
+Provide:
+- Approve selected.
+- Approve all.
+- Reject selected.
+- Edit filename.
+- Change category.
+- Change destination.
+- Skip file.
+
+## Mode C — Scheduled Desktop Monitoring
+
+Create an optional feature called:
+
+**Smart Desktop Watcher**
+
+The user can enable monitoring for selected folders.
+
+Examples:
+- Desktop
+- Downloads
+- Documents
+- Pictures
+
+When a new file appears:
+
+1. Detect the new file.
+2. Wait until the file has finished downloading or copying.
+3. Identify its type.
+4. Add it to the pending analysis queue.
+5. Analyze it locally when processing is enabled.
+6. Suggest a filename and destination.
+7. Display a desktop notification or in-app notification.
+8. Wait for the user to approve the organization.
+
+Important:
+- Monitoring must not automatically move files.
+- Do not repeatedly analyze the same file.
+- Ignore temporary and incomplete downloads.
+- Avoid excessive CPU and RAM usage.
+- Allow users to pause and disable monitoring.
+- Store watcher settings locally.
+- Do not start monitoring at Windows startup unless the user explicitly enables that option.
+
+Use a suitable filesystem monitoring library such as watchdog.
+
+---
+
+# 5. AI MODEL SELECTION
+
+Use lightweight Hugging Face models.
+
+## Model A — Image understanding
+
+Repository:
+
+openai/clip-vit-base-patch32
+
+Use it for:
+- Image categorization.
+- Image-to-text similarity.
+- Visual category matching.
+- Broad content identification.
+
+Possible categories:
+
+- Nature
+- Landscapes
+- Mountains
+- Animals
+- Food
+- People
+- Architecture
+- Vehicles
+- Screenshots
+- Documents
+- Receipts
+- Technology
+- Art
+- Travel
+- Products
+- Other
+
+Do not claim that CLIP generates guaranteed factual image descriptions.
+
+Use category labels and confidence information appropriately.
+
+## Model B — Semantic search
+
+Repository:
+
+sentence-transformers/all-MiniLM-L6-v2
+
+Use it for:
+- Natural-language file search.
+- Document similarity.
+- Search based on extracted descriptions.
+- Semantic document retrieval.
+- Local text embeddings.
+
+Requirements:
+- CPU inference.
+- Small batches.
+- Persistent local embedding storage.
+- Reuse embeddings when files remain unchanged.
+
+## Model C — Audio transcription
+
+Repository:
+
+Systran/faster-whisper-tiny
+
+Use it for:
+- Speech transcription.
+- Keyword extraction from transcripts.
+- Audio filename suggestions.
+- Audio content search.
+
+Requirements:
+- CPU inference.
+- int8 where supported and tested.
+- Short audio segments.
+- Local transcript storage.
+- No cloud transcription.
+
+Do not claim it understands all music or environmental sounds.
+
+## Image captioning
+
+Do not make a large image captioning model mandatory.
+
+Use CLIP-based classification initially.
+
+An optional captioning model may be added later only if it fits the model budget and RAM constraints.
+
+## Model management
+
+Create:
+
+models/model_manager.py
+
+It must:
+- Download models during initial setup.
+- Verify downloaded model files.
+- Detect missing or incomplete models.
+- Display setup status.
+- Load models from local storage.
+- Support offline mode.
+- Avoid online inference.
+- Load only the model required for the current task.
+- Display understandable errors.
+- Avoid repeated downloads.
+
+Create:
+
+scripts/setup_models.py
+
+Create:
+
+scripts/verify_installation.py
+
+Create:
+
+scripts/offline_test.py
+
+After initial setup, the application must be able to load its models without internet access.
+
+Do not commit model weights to GitHub.
+
+---
+
+# 6. FILE TYPES AND CONTENT UNDERSTANDING
+
+Create separate processors for each major file type.
+
+## A. Images
+
+Supported:
+- JPG
+- JPEG
+- PNG
+- WEBP
+- BMP
+- TIFF
+
+Extract:
+- Dimensions.
+- Format.
+- Available metadata.
+- File size.
+- Creation and modification information where available.
+
+Use CLIP to classify images.
+
+Support:
+- Category suggestions.
+- Descriptive filename suggestions.
+- Exact duplicate detection.
+- Similar image detection.
+
+## B. Documents
+
+Supported:
+- PDF
+- DOCX
+- TXT
+- PPTX
+- XLSX
+
+Extract:
+- Text.
+- Titles where available.
+- Headings.
+- Keywords.
+- Metadata.
+- Document topics.
+
+Suggested categories:
+- Assignments
+- Research Papers
+- Reports
+- Invoices
+- Receipts
+- Presentations
+- Notes
+- Resumes
+- Certificates
+- Contracts
+- Books
+- Other
+
+Use:
+- PyMuPDF.
+- python-docx.
+- python-pptx.
+- openpyxl.
+
+For scanned PDFs, use optional OCR.
+
+Do not pretend that OCR succeeded when extraction fails.
+
+## C. Audio
+
+Supported:
+- MP3
+- WAV
+- M4A
+- FLAC
+- OGG
+
+Use Faster-Whisper Tiny to transcribe speech.
+
+Extract useful keywords and generate descriptive filename suggestions.
+
+## D. Videos
+
+Supported:
+- MP4
+- MOV
+- AVI
+- MKV
+- WEBM
+
+Extract:
+- Duration.
+- Resolution.
+- Available metadata.
+- Selected frames.
+- Optional audio transcript.
+
+Use OpenCV and FFmpeg.
+
+For CPU efficiency, begin with one frame every 10–15 seconds.
+
+Analyze selected frames with CLIP.
+
+Do not analyze every video frame.
+
+Do not claim complete video understanding based on a small number of frames.
+
+## E. Other formats
+
+For unsupported formats:
+- Identify their extensions.
+- Display their names and locations.
+- Explain that detailed content analysis is unavailable.
+- Allow users to skip them.
+- Never modify them automatically.
+
+---
+
+# 7. SMART FILENAME GENERATION
+
+Create:
+
+core/smart_renamer.py
+
+Generate meaningful filenames using:
+- Extracted document titles.
+- Document keywords.
+- Image categories.
+- Audio transcripts.
+- Video metadata.
+- Existing file metadata.
+
+Use deterministic Python rules.
+
+Do not require a large LLM for ordinary filename generation.
+
+Examples:
+
+IMG_8291.jpg → Mountain_Landscape.jpg
+
+document_final2.pdf → Machine_Learning_Assignment.pdf
+
+notes_new.txt → Python_Programming_Notes.txt
+
+Recording_003.wav → Project_Meeting_Recording.wav
+
+video001.mp4 → Travel_Landscape_Video.mp4
+
+These are examples, not guaranteed predictions.
+
+Requirements:
+- Preserve extensions.
+- Sanitize Windows-invalid characters.
+- Avoid excessively long names.
+- Prevent filename collisions.
+- Preserve original names in the database.
+- Provide editable suggestions.
+- Display confidence information when meaningful.
+- Avoid fabricated descriptions.
+- Use the original filename when content identification is uncertain.
+
+---
+
+# 8. INTELLIGENT FOLDER ORGANIZATION
+
+Create:
+
+core/organizer.py
+
+The application should suggest folders based on content and file type.
+
+Example:
+
+My_Files/
+│
+├── Images/
+│   ├── Nature/
+│   ├── Animals/
+│   ├── Food/
+│   ├── Screenshots/
+│   ├── Travel/
+│   └── Other/
+│
+├── Documents/
+│   ├── Assignments/
+│   ├── Research/
+│   ├── Reports/
+│   ├── Invoices/
+│   ├── Presentations/
+│   ├── Notes/
+│   └── Other/
+│
+├── Audio/
+│   ├── Meetings/
+│   ├── Recordings/
+│   └── Other/
+│
+├── Videos/
+│   ├── Education/
+│   ├── Travel/
+│   ├── Personal/
+│   └── Other/
+│
+└── Other/
+
+Allow users to:
+- Customize categories.
+- Change folder destinations.
+- Disable category suggestions.
+- Create custom folders.
+- Choose an organization root.
+- Preview the complete folder tree.
+
+Do not create unnecessary empty folders.
+
+Do not automatically reorganize the entire computer.
+
+Only operate inside approved locations.
+
+### Organization destination
+
+Give users two destination options:
+
+1. Organize inside the selected original folder.
+2. Organize inside a separate destination folder.
+
+For example:
+
+Original location:
+D:/Downloads/
+
+Destination:
+D:/Organized_Files/
+
+The application must explain where files will go before moving them.
+
+Avoid moving a file into a folder that is itself being scanned in a way that causes repeated scanning or duplicate processing.
+
+---
+
+# 9. ORGANIZATION PREVIEW
+
+This is a mandatory feature.
+
+Before any file is renamed or moved, display an interactive preview.
+
+Example:
+
+| Original file | Suggested filename | Category | Destination | Approval |
+|---|---|---|---|---|
+| IMG_8291.jpg | Mountain_Landscape.jpg | Nature | Images/Nature | Select |
+| document2.pdf | ML_Assignment.pdf | Assignment | Documents/Assignments | Select |
+| notes.txt | Python_Notes.txt | Notes | Documents/Notes | Select |
+
+Allow:
+- Individual approval.
+- Bulk approval.
+- Rejection.
+- Filename editing.
+- Destination editing.
+- Category changes.
+- Skipping files.
+
+Display:
+- Original location.
+- Proposed location.
+- File size.
+- File type.
+- AI explanation where available.
+- Processing status.
+- Warnings.
+
+Provide a final confirmation dialog before applying the operations.
+
+---
+
+# 10. DUPLICATE DETECTION
+
+Implement three levels.
+
+### Exact duplicates
+
+Use SHA-256.
+
+### Visually similar images
+
+Use perceptual hashing with ImageHash.
+
+### Semantically similar documents
+
+Use MiniLM embeddings.
+
+Display:
+- File paths.
+- File names.
+- File sizes.
+- Duplicate type.
+- Similarity information.
+
+Never delete duplicates automatically.
+
+Never merge files automatically.
+
+Let the user inspect the results and decide what to do.
+
+---
+
+# 11. NATURAL-LANGUAGE SEARCH
+
+Create:
+
+core/search_engine.py
+
+Support searches such as:
+
+- Find my machine learning assignments.
+- Show images of mountains.
+- Find meeting recordings.
+- Find PDFs about artificial intelligence.
+- Find screenshots.
+- Search documents containing neural networks.
+- Find videos related to travel.
+
+Use:
+- SQLite metadata.
+- MiniLM embeddings.
+- Keyword matching.
+- Category filters.
+
+Show:
+- File name.
+- File type.
+- File path.
+- Description.
+- Category.
+- Relevant search information.
+
+Provide keyword search as a fallback if the semantic model is unavailable.
+
+All searches must remain local.
+
+---
+
+# 12. DESKTOP WATCHER — NEW FILE MONITORING
+
+Create a complete optional desktop monitoring feature.
+
+Name:
+
+**Smart Desktop Watcher**
+
+Use watchdog or another suitable local filesystem monitoring library.
+
+Features:
+
+- Monitor selected folders.
+- Detect newly created files.
+- Detect completed file copies/downloads.
+- Ignore temporary files.
+- Avoid duplicate notifications.
+- Queue files for later analysis.
+- Allow pause/resume.
+- Allow users to remove monitored folders.
+- Store settings locally.
+- Display pending files in the dashboard.
+
+Example workflow:
+
+A user downloads a PDF assignment into Downloads.
+
+The application:
+1. Detects the new PDF.
+2. Waits until the file is stable and available.
+3. Adds it to the queue.
+4. Extracts document text.
+5. Identifies its likely topic.
+6. Suggests a meaningful filename.
+7. Suggests Documents/Assignments as its destination.
+8. Displays an approval notification.
+9. Waits for user confirmation.
+10. Moves the file only after approval.
+
+Never silently move a newly downloaded file.
+
+Do not continuously run AI inference when there are no new files.
+
+---
+
+# 13. PROFESSIONAL DESKTOP UI
+
+Build a complete interface using CustomTkinter.
+
+It must look modern, polished, organized and professional.
+
+Use:
+- Consistent typography.
+- Good spacing.
+- Clear navigation.
+- Cards and tables.
+- Appropriate icons.
+- Light and dark themes.
+- Responsive resizing.
+- Clear progress indicators.
+- Useful empty states.
+- Informative notifications.
+- Error dialogs.
+
+Do not use excessive animations or unnecessary decorative elements.
+
+## Dashboard
+
+Display:
+- Total files scanned.
+- Files organized.
+- Pending suggestions.
+- Duplicates detected.
+- Supported file categories.
+- Model status.
+- Offline status.
+- Watcher status.
+- Recent activity.
+
+## Sidebar navigation
+
+Create:
+
+1. Dashboard
+2. Scan Folders
+3. File Explorer
+4. Smart Organization
+5. Duplicate Detection
+6. Semantic Search
+7. Desktop Watcher
+8. History
+9. Settings
+10. About
+
+## Scan page
+
+Include:
+- Folder selection.
+- Selected folder list.
+- Scan button.
+- Cancel button.
+- Progress bar.
+- Number of files scanned.
+- Number of files remaining.
+- Unsupported file count.
+- Error count.
+
+## Smart organization page
+
+Include:
+- Preview table.
+- Edit filename.
+- Change category.
+- Change destination.
+- Approve selected.
+- Approve all.
+- Reject.
+- Final confirmation.
+
+## Desktop Watcher page
+
+Include:
+- Add monitored folder.
+- Remove monitored folder.
+- Enable/disable.
+- Pause/resume.
+- Pending file queue.
+- Processing status.
+- Approval notifications.
+
+## Search page
+
+Include:
+- Search input.
+- Semantic search toggle.
+- Keyword fallback.
+- Category filters.
+- Results list.
+- Open file location action.
+
+## History page
+
+Display:
+- Previous operations.
+- File name.
+- Previous path.
+- New path.
+- Operation date.
+- Operation status.
+- Undo option.
+
+## Settings page
+
+Include:
+- Offline mode.
+- Model status.
+- CPU-friendly mode.
+- Video sampling interval.
+- OCR availability.
+- Default destination.
+- Monitored folders.
+- Theme.
+- Processing batch size.
+- Watcher settings.
+
+Every visible button must perform its advertised action.
+
+Do not create nonfunctional UI elements.
+
+---
+
+# 14. WINDOWS DESKTOP NOTIFICATIONS
+
+Where practical, add native Windows notifications or reliable in-app notifications.
+
+Examples:
+- New file detected.
+- Analysis completed.
+- Organization suggestions ready.
+- Duplicate files detected.
+- Operation completed.
+- An error needs attention.
+
+Notifications must not disclose document content or sensitive filenames unnecessarily.
+
+Allow users to disable notifications.
+
+---
+
+# 15. SQLITE DATABASE
+
+Use a local SQLite database.
+
+Suggested tables:
+
+### files
+
+- id
+- original_path
+- current_path
+- original_name
+- current_name
+- extension
+- file_type
+- file_size
+- modified_date
+- sha256_hash
+- category
+- description
+- keywords
+- confidence
+- analyzed_at
+
+### operations
+
+- id
+- file_id
+- operation_type
+- old_path
+- new_path
+- operation_status
+- timestamp
+- batch_id
+
+### embeddings
+
+- id
+- file_id
+- embedding_data
+- model_name
+- created_at
+
+### settings
+
+- setting_key
+- setting_value
+
+### monitored_folders
+
+- id
+- folder_path
+- enabled
+- created_at
+
+### pending_files
+
+- id
+- file_path
+- detected_at
+- processing_status
+- analysis_status
+
+Create appropriate indexes.
+
+Do not store original file contents in the database.
+
+Do not store large media files as database blobs.
+
+---
+
+# 16. FILE SAFETY AND RECOVERY
+
+This is a critical requirement.
+
+The application must protect user data.
+
+Implement:
+
+1. No automatic deletion.
+2. No automatic overwriting.
+3. No modification of original file contents.
+4. Preview before changes.
+5. Explicit user approval.
+6. Original path tracking.
+7. Operation history.
+8. Undo.
+9. Destination conflict detection.
+10. Permission error handling.
+11. Corrupted file handling.
+12. File-in-use handling.
+13. Safe handling of symbolic links.
+14. Protected application data directories.
+15. Scan cancellation.
+16. Partial failure recovery.
+17. Logging.
+18. Clear warnings.
+
+Before a batch operation:
+- Validate source paths.
+- Validate destination paths.
+- Check filename conflicts.
+- Check whether files still exist.
+- Check whether destination folders are writable.
+- Record planned changes.
+
+During operations:
+- Record each successful action.
+- Avoid overwrites.
+- Use safe moves and renames.
+- Handle partial failures.
+- Roll back completed operations where possible.
+
+For undo:
+- Restore original paths.
+- Never overwrite files that appeared at the original location.
+- Display recovery instructions if restoration is blocked.
+
+Do not promise perfect rollback when filesystem permissions or external changes prevent restoration.
+
+---
+
+# 17. PERFORMANCE OPTIMIZATION
+
+The application must be practical on an 8 GB RAM CPU-only computer.
+
+Implement:
+- CPU-only model loading.
+- Lazy model initialization.
+- One-image-at-a-time CLIP inference.
+- Small embedding batches.
+- Limited video frame sampling.
+- Chunked document extraction.
+- Cached analysis.
+- Incremental scanning.
+- Background task execution.
+- Cancellation.
+- Memory-conscious processing.
+- Lightweight mode.
+
+Do not hold every image, document or video in RAM.
+
+Keep the GUI responsive.
+
+Provide understandable processing progress.
+
+Do not invent performance benchmarks.
+
+If you measure RAM or CPU usage, report the actual measurements and test conditions.
+
+---
+
+# 18. OFFLINE AND PRIVACY DESIGN
+
+The application must not require:
+- API keys.
+- Paid APIs.
+- Cloud inference.
+- Hosted databases.
+- Online accounts.
+- File uploads.
+- Cloud transcription.
+- Telemetry by default.
+
+Internet access is permitted only for:
+- Initial dependency installation.
+- Initial model downloads.
+- Explicit updates initiated by the user.
+
+After setup:
+- All file analysis must run locally.
+- All embeddings must remain local.
+- All extracted text must remain local.
+- All search must remain local.
+- The database must remain local.
+- The application must work without an internet connection.
+
+Implement and document an offline verification test.
+
+Provide a clear privacy explanation.
+
+---
+
+# 19. COMPLETE PROJECT ARCHITECTURE
+
+Use a modular structure similar to:
+
+Smart_File_Organizer/
+│
+├── main.py
+├── config.py
+├── requirements.txt
+├── requirements-optional.txt
+├── README.md
+├── PROJECT_DOCUMENTATION.md
+├── CHANGELOG.md
+├── LICENSE
+├── .gitignore
+│
+├── models/
+│   ├── model_manager.py
+│   ├── image_classifier.py
+│   ├── text_embeddings.py
+│   └── audio_transcriber.py
+│
+├── processors/
+│   ├── image_processor.py
+│   ├── document_processor.py
+│   ├── audio_processor.py
+│   ├── video_processor.py
+│   └── ocr_processor.py
+│
+├── core/
+│   ├── scanner.py
+│   ├── content_analyzer.py
+│   ├── smart_renamer.py
+│   ├── organizer.py
+│   ├── duplicate_detector.py
+│   ├── search_engine.py
+│   ├── operation_manager.py
+│   └── watcher.py
+│
+├── gui/
+│   ├── dashboard.py
+│   ├── scan_page.py
+│   ├── explorer_page.py
+│   ├── organization_page.py
+│   ├── duplicates_page.py
+│   ├── search_page.py
+│   ├── watcher_page.py
+│   ├── history_page.py
+│   ├── settings_page.py
+│   └── components/
+│
+├── database/
+│   ├── db_manager.py
+│   ├── models.py
+│   └── history_manager.py
+│
+├── utils/
+│   ├── file_utils.py
+│   ├── logging_config.py
+│   ├── validation.py
+│   └── system_info.py
+│
+├── scripts/
+│   ├── setup_models.py
+│   ├── verify_installation.py
+│   └── offline_test.py
+│
+├── tests/
+│   ├── test_scanner.py
+│   ├── test_renamer.py
+│   ├── test_organizer.py
+│   ├── test_duplicates.py
+│   ├── test_database.py
+│   ├── test_watcher.py
+│   └── test_file_safety.py
+│
+├── docs/
+│   ├── INSTALLATION.md
+│   ├── USER_GUIDE.md
+│   ├── ARCHITECTURE.md
+│   ├── MODEL_DOCUMENTATION.md
+│   ├── TROUBLESHOOTING.md
+│   └── PRIVACY.md
+│
+├── local_models/
+├── data/
+├── logs/
+└── assets/
+
+You may improve the architecture when justified.
+
+Do not create empty placeholder modules just to match this structure.
+
+---
+
+# 20. DOCUMENTATION — MANDATORY
+
+Documentation is a core deliverable.
+
+Create all the following files.
+
+## README.md
+
+A complete GitHub-ready README containing:
+
+1. Project name.
+2. Introduction.
+3. Project purpose.
+4. Main features.
+5. Supported file formats.
+6. AI models.
+7. Technology stack.
+8. Hardware requirements.
+9. Installation instructions.
+10. Python environment setup.
+11. Dependency installation.
+12. Model download instructions.
+13. First launch.
+14. How to scan folders.
+15. How to organize files.
+16. How preview and approval work.
+17. How to use Desktop Watcher.
+18. How to detect duplicates.
+19. How semantic search works.
+20. How to undo operations.
+21. Offline operation.
+22. Privacy and security.
+23. Folder structure.
+24. Screenshots section.
+25. Troubleshooting.
+26. Testing.
+27. Packaging.
+28. Limitations.
+29. Future improvements.
+30. License.
+31. Acknowledgements.
+32. Developer/contact placeholders.
+
+Never invent performance results, screenshots, badges or user statistics.
+
+## PROJECT_DOCUMENTATION.md
+
+Include:
+- Introduction.
+- Problem statement.
+- Proposed solution.
+- Objectives.
+- Scope.
+- Functional requirements.
+- Non-functional requirements.
+- Hardware requirements.
+- Software requirements.
+- System architecture.
+- Module explanations.
+- AI model selection.
+- Data flow.
+- Folder organization logic.
+- Desktop monitoring logic.
+- Database design.
+- Offline architecture.
+- File safety.
+- Error handling.
+- Testing strategy.
+- Limitations.
+- Future scope.
+
+## PROJECT_INVENTORY.txt
+
+Create a complete plain-text inventory.
+
+Include:
+- Project description.
+- Objectives.
+- Hardware requirements.
+- Programming language.
+- Technology stack.
+- Model repositories.
+- Model purposes.
+- Supported formats.
+- Feature inventory.
+- Complete directory tree.
+- Description of every important source file.
+- Module responsibilities.
+- Database structure.
+- Installation instructions.
+- Model setup.
+- Offline operation.
+- Desktop monitoring.
+- File organization.
+- Duplicate detection.
+- Search.
+- Undo.
+- Security.
+- Testing.
+- Limitations.
+- Future development.
+
+Keep this file synchronized with the actual implementation.
+
+## BUILD_STATUS.txt
+
+Record:
+- Completed features.
+- Partially completed features.
+- Incomplete features.
+- Tests executed.
+- Tests passed.
+- Tests failed.
+- Tests skipped.
+- Model installation status.
+- Offline verification.
+- Packaging status.
+- Known bugs.
+- Actual readiness status.
+
+Never claim a feature is complete without testing it.
+
+## Additional documentation
+
+Create:
+
+INSTALLATION.md
+- Windows 11 setup.
+- Python setup.
+- Virtual environment.
+- Dependency installation.
+- FFmpeg installation.
+- Tesseract setup.
+- Model downloads.
+- First launch.
+- Offline verification.
+
+USER_GUIDE.md
+- Dashboard usage.
+- Folder selection.
+- Scanning.
+- Analysis.
+- Organization preview.
+- Approval.
+- Desktop Watcher.
+- Search.
+- Duplicate detection.
+- History.
+- Undo.
+
+ARCHITECTURE.md
+- System architecture.
+- Module responsibilities.
+- Data flow.
+- AI pipeline.
+- Watcher architecture.
+- Database flow.
+- File operation flow.
+
+MODEL_DOCUMENTATION.md
+- Exact model repositories.
+- Model purposes.
+- Download sizes as verified.
+- Storage.
+- CPU inference.
+- RAM considerations.
+- Offline configuration.
+- Model licenses and attribution.
+
+TROUBLESHOOTING.md
+- Missing models.
+- Package errors.
+- Slow inference.
+- Memory problems.
+- OCR failures.
+- FFmpeg problems.
+- Permission issues.
+- Database errors.
+- Watcher issues.
+
+PRIVACY.md
+- Local processing.
+- Network behavior.
+- Model downloading.
+- Local database.
+- Extracted text.
+- Embeddings.
+- Logs.
+- Data deletion instructions.
+
+CHANGELOG.md
+- Version history.
+- Completed changes.
+- Fixes.
+- Known limitations.
+
+---
+
+# 21. TESTING
+
+Use pytest.
+
+Test:
+- Folder scanning.
+- File type detection.
+- Image processing.
+- Document extraction.
+- Filename generation.
+- Invalid Windows filenames.
+- Duplicate detection.
+- Database operations.
+- Folder creation.
+- Moving.
+- Renaming.
+- Undo.
+- Permission errors.
+- Corrupted files.
+- Unsupported formats.
+- Missing models.
+- Watcher events.
+- Temporary download detection.
+- Cancellation.
+- Partial failures.
+- Safety protections.
+
+Use temporary directories and synthetic test data.
+
+Never test by modifying the user's real personal folders.
+
+Execute:
+
+python -m pytest -q
+
+Fix implementation-related failures.
+
+Report skipped tests honestly.
+
+Do not report a test as passed unless it was actually executed.
+
+---
+
+# 22. WINDOWS EXECUTABLE PACKAGING
+
+Prepare the application for Windows packaging with PyInstaller.
+
+Provide:
+- Build script.
+- Application icon placeholder if a genuine icon is not yet created.
+- Packaging instructions.
+- Dependency notes.
+- Model directory configuration.
+- Data directory configuration.
+- SQLite storage configuration.
+- Desktop shortcut instructions.
+- Start Menu shortcut instructions where practical.
+
+Do not package several gigabytes of model weights into the executable.
+
+Keep model downloads separate.
+
+Ensure the packaged application can locate its local models and data directories reliably.
+
+Test packaging when the environment supports it.
+
+---
+
+# 23. GITHUB READINESS
+
+Prepare the project for publication.
+
+Include:
+- .gitignore
+- requirements.txt
+- requirements-optional.txt
+- README.md
+- PROJECT_DOCUMENTATION.md
+- PROJECT_INVENTORY.txt
+- BUILD_STATUS.txt
+- LICENSE
+- CHANGELOG.md
+- docs/
+
+Never commit:
+- Model weights.
+- Virtual environments.
+- Personal documents.
+- Personal file indexes.
+- Private databases.
+- Tokens.
+- Passwords.
+- Sensitive logs.
+- Machine-specific absolute paths.
+
+Do not invent a GitHub URL, contributor list, badges, or release information.
+
+---
+
+# 24. DEVELOPMENT PHASES
+
+Build the project in the following order.
+
+### Phase 1 — Foundation
+- Inspect workspace.
+- Create project structure.
+- Set up Python environment.
+- Build dashboard.
+- Create database.
+- Implement folder selection.
+- Implement scanner.
+- Add logging.
+
+### Phase 2 — Core AI
+- Implement model manager.
+- Integrate CLIP.
+- Integrate MiniLM.
+- Implement image analysis.
+- Implement document extraction.
+- Implement filename generation.
+
+### Phase 3 — Organization
+- Implement category engine.
+- Implement folder suggestions.
+- Implement preview.
+- Implement approval.
+- Implement safe file operations.
+- Implement history and undo.
+
+### Phase 4 — Additional media
+- Add audio transcription.
+- Add video frame extraction.
+- Add optional OCR.
+- Add perceptual duplicate detection.
+
+### Phase 5 — Advanced intelligence
+- Implement semantic search.
+- Implement exact duplicate detection.
+- Implement similar document detection.
+- Add cached analysis.
+
+### Phase 6 — Desktop Watcher
+- Implement folder monitoring.
+- Detect new files.
+- Wait for stable files.
+- Add pending queue.
+- Add notifications.
+- Add approval workflow.
+- Add pause/resume.
+
+### Phase 7 — Quality
+- Run automated tests.
+- Fix errors.
+- Check RAM usage.
+- Check CPU performance.
+- Verify offline operation.
+- Test safety and undo.
+
+### Phase 8 — Documentation and packaging
+- Complete all documentation.
+- Update project inventory.
+- Update build status.
+- Prepare PyInstaller packaging.
+- Verify GitHub exclusions.
+
+---
+
+# 25. FINAL ACCEPTANCE CHECKLIST
+
+The project is not complete until the following have been verified.
+
+## Desktop application
+- [ ] Application launches on Windows 11.
+- [ ] Dashboard works.
+- [ ] Folder selection works.
+- [ ] Multiple folders can be selected.
+- [ ] Scan progress works.
+- [ ] Cancellation works.
+
+## AI processing
+- [ ] CLIP loads locally.
+- [ ] Image classification works.
+- [ ] Document extraction works.
+- [ ] MiniLM embeddings work.
+- [ ] Optional audio transcription works.
+- [ ] Missing models produce useful errors.
+
+## Organization
+- [ ] Categories are suggested.
+- [ ] Filenames are suggested.
+- [ ] Destination folders are suggested.
+- [ ] Preview works.
+- [ ] Suggestions can be edited.
+- [ ] User approval is required.
+- [ ] Files are organized correctly.
+
+## Safety
+- [ ] No automatic deletion.
+- [ ] No overwriting.
+- [ ] Original paths are recorded.
+- [ ] History works.
+- [ ] Undo works.
+- [ ] Partial failures are handled.
+
+## Advanced features
+- [ ] Duplicate detection works.
+- [ ] Semantic search works.
+- [ ] Desktop Watcher detects new files.
+- [ ] Watcher does not move files without approval.
+- [ ] Monitoring can be paused and disabled.
+
+## Offline and performance
+- [ ] Local model loading works.
+- [ ] Offline verification passes.
+- [ ] CPU-only processing works.
+- [ ] Memory-conscious processing is implemented.
+- [ ] The GUI remains responsive.
+
+## Documentation
+- [ ] README.md exists and is complete.
+- [ ] PROJECT_DOCUMENTATION.md exists.
+- [ ] PROJECT_INVENTORY.txt exists.
+- [ ] BUILD_STATUS.txt exists.
+- [ ] All additional documentation exists.
+- [ ] Documentation reflects actual features.
+
+## Delivery
+- [ ] Automated tests executed.
+- [ ] Errors fixed or documented.
+- [ ] GitHub exclusions configured.
+- [ ] Windows packaging instructions provided.
+
+---
+
+# 26. FINAL DELIVERY REPORT
+
+After completing the project, provide:
+
+### A. What was built
+Explain the actual functionality.
+
+### B. Desktop usage
+Explain how to launch the application and organize real folders.
+
+### C. AI models
+List repositories, verified download sizes, storage requirements and test status.
+
+### D. Performance
+Explain CPU and RAM optimization.
+
+### E. Desktop Watcher
+Explain monitoring and approval behavior.
+
+### F. Safety
+Explain file protection, operation history and undo.
+
+### G. Testing
+Provide actual test counts and results.
+
+### H. Documentation
+List every documentation file.
+
+### I. Project structure
+Show the actual directory tree.
+
+### J. How to run
+Give exact Windows commands.
+
+### K. GitHub readiness
+Explain which files can be published and which must remain local.
+
+### L. Remaining limitations
+Clearly list anything incomplete.
+
+Do not exaggerate functionality or claim successful testing without evidence.
+
+---
+
+# FINAL INSTRUCTION
+
+Build the complete Smart File Organizer in the available workspace.
+
+Do not stop after planning.
+
+Do not return only code snippets.
+
+Do not leave essential features as placeholders.
+
+Implement, test, repair, document and verify the project phase by phase.
+
+Prioritize file safety, reliable organization, CPU efficiency, offline operation, professional UI and maintainable architecture.
+
+The final result must be a usable Windows 11 desktop application that can intelligently organize user-selected files and folders, with a user-controlled approval process.
+
+**BEGIN DEVELOPMENT NOW.**

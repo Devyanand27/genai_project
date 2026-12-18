@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# Local AI Model Weights (Never commit)
+local_models/
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ct2
+
+# Local User Databases, Logs & Runtime Data (Never commit personal indexes)
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/*.db-wal
+data/*.db-shm
+logs/*.log
+*.log
+
+# Packaging & IDE
+*.spec.bak
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
